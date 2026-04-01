@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "io.github.seerunseeing.hexitstrategy.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+  ],
+  "mixins": [
+    "MixinDatagenMain"
+  ],
+  "plugin": "io.github.seerunseeing.hexitstrategy.mixin.HexitstrategyMixinConfigPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

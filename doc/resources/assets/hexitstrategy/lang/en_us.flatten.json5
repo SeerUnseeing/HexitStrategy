@@ -1,0 +1,8 @@
+{
+  hexdoc: {
+    hexitstrategy: {
+      title: "Hexit Strategy Book",
+      description: "Adds various patterns to Hex Casting for unconventional flow control",
+    },
+  }
+}

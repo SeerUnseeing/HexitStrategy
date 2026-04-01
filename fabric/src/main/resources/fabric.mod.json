@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "hexitstrategy",
+  "version": "${version}",
+  "name": "Hexit Strategy",
+  "description": "Adds various patterns to Hex Casting for unconventional flow control",
+  "authors": [
+    "SeerUnseeing"
+  ],
+  "contact": {
+    "homepage": "https://seerunseeing.github.io/hexitstrategy",
+    "sources": "https://github.com/SeerUnseeing/hexitstrategy"
+  },
+  "license": "MIT",
+  "icon": "assets/hexitstrategy/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [{
+      "adapter": "kotlin",
+      "value": "io.github.seerunseeing.hexitstrategy.fabric.FabricHexitstrategy"
+    }],
+    "client": [{
+      "adapter": "kotlin",
+      "value": "io.github.seerunseeing.hexitstrategy.fabric.FabricHexitstrategyClient"
+    }],
+    "server": [{
+      "adapter": "kotlin",
+      "value": "io.github.seerunseeing.hexitstrategy.fabric.FabricHexitstrategyServer"
+    }],
+    "fabric-datagen": [{
+      "adapter": "kotlin",
+      "value": "io.github.seerunseeing.hexitstrategy.fabric.datagen.FabricHexitstrategyDatagen"
+    }],
+    "modmenu": [{
+      "adapter": "kotlin",
+      "value": "io.github.seerunseeing.hexitstrategy.fabric.FabricHexitstrategyModMenu"
+    }]
+  },
+  "mixins": [
+    "hexitstrategy-common.mixins.json",
+    "hexitstrategy-fabric.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${versions.minecraft}",
+    "fabricloader": ">=${versions.fabric_loader}",
+    "fabric-api": ">=${versions.fabric_api}",
+    "fabric-language-kotlin": ">=${versions.kotlin_fabric}",
+    "architectury": ">=${versions.architectury}",
+    "hexcasting": ">=${versions.hexcasting}",
+    "cloth-config": ">=${versions.clothConfig}"
+  },
+  "suggests": {
+    "modmenu": ">=${versions.modMenu}"
+  }
+}
