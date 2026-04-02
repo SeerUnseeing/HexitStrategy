@@ -1,0 +1,52 @@
+{
+  name: "hexitstrategy.book.adv_control.title",
+  category: "hexcasting:patterns",
+  icon: "minecraft:chipped_anvil",
+  "sortnum": 15,
+  advancement: "hexcasting:root",
+  pages: [
+    {
+      type: "hexcasting:pattern",
+      op_id: "hexitstrategy:reverse_halt",
+      anchor: "hexitstrategy:reverse_halt",
+      text: "hexitstrategy.book.adv_control.reverse_halt.1",
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexitstrategy.book.adv_control.reverse_halt.2"
+    },
+    {
+      "type": "patchouli:text",
+      "name": "hexitstrategy.book.adv_control.families_intro.title",
+      "text": "hexitstrategy.book.adv_control.families_intro.1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexitstrategy.book.adv_control.families_intro.2"
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "op_id": "hexcasting:halt/lazy",
+      "anchor": "hexcasting:halt/lazy",
+      "text": "hexitstrategy.book.adv_control.lazy_halt.1",
+      "patterns": [
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "awqdeew"
+        },
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "aqdqqdeeww",
+          "q": 1,
+          "r": 2
+        },
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "aqdadew",
+          "q": 2,
+          "r": 4
+        }
+      ]
+    }
+  ],
+}

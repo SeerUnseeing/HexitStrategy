@@ -1,19 +1,14 @@
 {
   hexitstrategy: {
     book: {
-      patterns: {
-        spells: {
-          dummy_spells: {
-            "": "Dummy Spells",
-            congratulate: "Remove an entity from the stack, then congratulate them.",
-          },
-        },
-        great_spells: {
-          dummy_great_spells: {
-            "": "Dummy Great Spells",
-            "congratulate/great": "Same as $(l:patterns/spells/dummy_spells#hexitstrategy:congratulate)$(action)Congratulate/$, but as a great spell.",
-          },
-        },
+      adv_control: {
+        title:"Advanced Control Flow",
+        "reverse_halt.1": "Much like $(l:patterns/meta#hexcasting:halt)$(action)Charon's Gambit/$, this pattern will forcibly halt a hex. Unlike Charon's Gambit, however, it will only do so after the currently executing Hermes or Thoth has ended.",
+        "reverse_halt.2": "Notably, once it takes effect, this pattern will $(italic)fully$ stop the hex, piercing any number of enclosing $(l:patterns/meta#hexcasting:eval)$(action)Hermes$ or $(l:patterns/meta#hexcasting:foreach)$(action)Thoth$ iterations. This could be useful if I want to tidy things up before the hex ends, or for $(l:patterns/meta#hexcasting:eval/cc)$(action)other things/$, perhaps.",
+        "families_intro.title": "Termination Families",
+        "families_intro.1": "I have discovered that $(l:patterns/meta#hexcasting:halt)$(action)Charon's Gambit/$ actually belongs to an infinite family of patterns, much like how $(l:patterns/stackmanip#hexcasting:pseudo-novice)$(action)Novice's Gambit/$ is only a special case of $(l:patterns/stackmanip#hexcasting:mask)$(action)Bookkeeper's Gambit/$. These extended forms can terminate or retain any combination of $(l:patterns/meta#hexcasting:eval)$(action)Hermes$ or $(l:patterns/meta#hexcasting:foreach)$(action)Thoth$ calls.",
+        "families_intro.2": "There also seem to be two other families with very similar behavior; the three only seem to differ in terms of how they behave.",
+        "lazy_halt.1": ""
       },
     },
   },
@@ -21,25 +16,16 @@
   hexcasting: {
     action: {
       "hexitstrategy:": {
-        congratulate: "Congratulate Player",
-        "congratulate/great": "Great Congrats!",
+        reverse_halt: "Geras' Gambit",
+        "halt/lazy": "Extended Charon's Gambit"
       },
-
-      // use this to add shortened versions of pattern names if the full name won't fit in the ingame book
-      // you don't need to add an entry for every pattern - the above value will be used as a default
       book: {
-        "hexitstrategy:": {
-          congratulate: "Congratulate",
-        },
+        "hexitstrategy:": {},
       },
     },
   },
 
   text: {
-    hexitstrategy: {
-      congrats: "Tell %1$s they're doing a good job!",
-    },
-
     "autoconfig.hexitstrategy": {
       title: "Hexit Strategy Config",
 

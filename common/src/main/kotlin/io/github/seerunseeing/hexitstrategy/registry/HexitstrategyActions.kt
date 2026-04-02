@@ -6,15 +6,13 @@ import at.petrak.hexcasting.api.casting.math.HexDir
 import at.petrak.hexcasting.api.casting.math.HexPattern
 import at.petrak.hexcasting.common.lib.HexRegistries
 import at.petrak.hexcasting.common.lib.hex.HexActions
-import io.github.seerunseeing.hexitstrategy.casting.actions.spells.OpCongratulate
+import io.github.seerunseeing.hexitstrategy.casting.actions.eval.OpReverseHalt
 
 object HexitstrategyActions : HexitstrategyRegistrar<ActionRegistryEntry>(
     HexRegistries.ACTION,
     { HexActions.REGISTRY },
 ) {
-    val CONGRATULATE = make("congratulate", HexDir.WEST, "eed", OpCongratulate)
-
-    val GREAT_CONGRATULATE = make("congratulate/great", HexDir.EAST, "qwwqqqwwqwded", OpCongratulate)
+    val REVERSE_HALT = make("reverse_halt",HexDir.SOUTH_WEST,"aqdeeaa", OpReverseHalt)
 
     private fun make(name: String, startDir: HexDir, signature: String, action: Action) =
         make(name, startDir, signature) { action }
