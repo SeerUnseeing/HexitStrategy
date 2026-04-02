@@ -5,6 +5,7 @@ import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import io.github.seerunseeing.hexitstrategy.config.HexitstrategyServerConfig
 import io.github.seerunseeing.hexitstrategy.networking.HexitstrategyNetworking
+import io.github.seerunseeing.hexitstrategy.registry.HexitStrategySpecialHandlers
 import io.github.seerunseeing.hexitstrategy.registry.HexitstrategyActions
 
 object Hexitstrategy {
@@ -20,6 +21,7 @@ object Hexitstrategy {
         HexitstrategyServerConfig.init()
         initRegistries(
             HexitstrategyActions,
+            HexitStrategySpecialHandlers
         )
         HexitstrategyNetworking.init()
     }

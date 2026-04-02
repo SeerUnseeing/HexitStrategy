@@ -23,6 +23,17 @@
         "hexitstrategy:": {},
       },
     },
+    special: {
+      "hexitstrategy:": {
+        "halt/immediate" : "Clotho's Gambit",
+        "halt/lazy": "Lachesis' Gambit",
+        "halt/excise": "Atropos' Gambit"
+      }
+    },
+    mishap: {
+      "halt_too_deep": "Expected %s or more execution layers, but there were only %s",
+      "halt_no_frames": "Expected %s or more execution layers, but there were none"
+    }
   },
 
   text: {
