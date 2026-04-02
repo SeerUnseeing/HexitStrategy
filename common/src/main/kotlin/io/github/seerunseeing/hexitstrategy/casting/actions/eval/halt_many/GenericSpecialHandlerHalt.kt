@@ -67,9 +67,9 @@ class GenericSpecialHandlerHalt(private val mask: BooleanList, private val behav
                         val blockFrames = ArrayList<ContinuationFrame>()
                         while (newCont is SpellContinuation.NotDone) {
                             blockFrames.add(newCont.frame)
-                            val to_break = newCont.frame is FrameFinishEval;
+                            val toBreak = newCont.frame is FrameFinishEval;
                             newCont = newCont.next
-                            if (to_break) break
+                            if (toBreak) break
                         }
                         val result = behavior.processRemovedBlock(retainedFrames,blockFrames,atTop,stack)
                         retainedFrames = result.first
@@ -79,10 +79,9 @@ class GenericSpecialHandlerHalt(private val mask: BooleanList, private val behav
                 }
 
                 // Build the continuation stack back up
-                var cont : SpellContinuation = SpellContinuation.Done
-                while (retainedFrames.isNotEmpty()) cont = cont.pushFrame(retainedFrames.removeLast())
+                while (retainedFrames.isNotEmpty()) newCont = newCont.pushFrame(retainedFrames.removeLast())
 
-                return OperationResult(image.withUsedOp().copy(stack = stack),listOf(),cont,HexEvalSounds.SPELL)
+                return OperationResult(image.withUsedOp().copy(stack = stack),listOf(),newCont,HexEvalSounds.SPELL)
             }
         }
 
@@ -105,7 +104,7 @@ class GenericSpecialHandlerHalt(private val mask: BooleanList, private val behav
             val patternPrefix = pattern.angles.subList(0, behavior.prefix.size)
             val patternSuffix = pattern.angles.subList(pattern.angles.size-behavior.suffix.size,pattern.angles.size)
             if(patternPrefix != behavior.prefix || patternSuffix != behavior.suffix) return null
-
+            
             //Validate and construct the mask
             val mask = BooleanArrayList()
             val comparisonDir = behavior.prefix.fold(pattern.startDir) {acc, a -> acc.rotatedBy(a)}

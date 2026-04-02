@@ -26,8 +26,8 @@
     },
     {
       "type": "hexcasting:manual_pattern",
-      "op_id": "hexcasting:halt/lazy",
-      "anchor": "hexcasting:halt/lazy",
+      "op_id": "hexitstrategy:halt/lazy",
+      "anchor": "hexitstrategy:halt/lazy",
       "text": "hexitstrategy.book.adv_control.lazy_halt.1",
       "patterns": [
         {
@@ -42,7 +42,7 @@
         },
         {
           "startdir": "SOUTH_WEST",
-          "signature": "aqdadew",
+          "signature": "aqdadeew",
           "q": 2,
           "r": 4
         }

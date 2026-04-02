@@ -3,12 +3,13 @@
     book: {
       adv_control: {
         title:"Advanced Control Flow",
-        "reverse_halt.1": "Much like $(l:patterns/meta#hexcasting:halt)$(action)Charon's Gambit/$, this pattern will forcibly halt a hex. Unlike Charon's Gambit, however, it will only do so after the currently executing Hermes or Thoth has ended.",
-        "reverse_halt.2": "Notably, once it takes effect, this pattern will $(italic)fully$ stop the hex, piercing any number of enclosing $(l:patterns/meta#hexcasting:eval)$(action)Hermes$ or $(l:patterns/meta#hexcasting:foreach)$(action)Thoth$ iterations. This could be useful if I want to tidy things up before the hex ends, or for $(l:patterns/meta#hexcasting:eval/cc)$(action)other things/$, perhaps.",
+        "reverse_halt.1": "Much like $(l:patterns/meta#hexcasting:halt)$(action)Charon's Gambit/$, this pattern will forcibly halt a hex. Unlike Charon's Gambit, however, it will only do so after the currently executing Hermes or Thoth has $(italic)ended/$.",
+        "reverse_halt.2": "Notably, once it takes effect, this pattern will fully stop the hex, piercing any number of enclosing $(l:patterns/meta#hexcasting:eval)$(action)Hermes/$ or $(l:patterns/meta#hexcasting:foreach)$(action)Thoth/$ calls. This could be useful if I want to tidy things up before the hex ends, or for $(l:patterns/meta#hexcasting:eval/cc)$(action)other things/$, perhaps.",
         "families_intro.title": "Termination Families",
         "families_intro.1": "I have discovered that $(l:patterns/meta#hexcasting:halt)$(action)Charon's Gambit/$ actually belongs to an infinite family of patterns, much like how $(l:patterns/stackmanip#hexcasting:pseudo-novice)$(action)Novice's Gambit/$ is only a special case of $(l:patterns/stackmanip#hexcasting:mask)$(action)Bookkeeper's Gambit/$. These extended forms can terminate or retain any combination of $(l:patterns/meta#hexcasting:eval)$(action)Hermes$ or $(l:patterns/meta#hexcasting:foreach)$(action)Thoth$ calls.",
         "families_intro.2": "There also seem to be two other families with very similar behavior; the three only seem to differ in terms of how they behave.",
-        "lazy_halt.1": ""
+        "halt_lazy.1": "",
+        "halt_excise.1": "This functions like $(l:patterns/meta#hexcasting:eval)$(action)Lachesis' Gambit/$, except will be removed"
       },
     },
   },
@@ -17,7 +18,9 @@
     action: {
       "hexitstrategy:": {
         reverse_halt: "Geras' Gambit",
-        "halt/lazy": "Extended Charon's Gambit"
+        "halt/immediate" : "Clotho's Gambit",
+        "halt/lazy": "Lachesis' Gambit",
+        "halt/excise": "Atropos' Gambit"
       },
       book: {
         "hexitstrategy:": {},

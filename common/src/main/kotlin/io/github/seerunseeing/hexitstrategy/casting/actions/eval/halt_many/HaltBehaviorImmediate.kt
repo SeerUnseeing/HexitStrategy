@@ -25,7 +25,7 @@ object HaltBehaviorImmediate: HaltBehavior {
             val o = i.breakDownwards(newStack)
             newStack = o.second
         }
-        return included to stack
+        return included to newStack
     }
 
 }

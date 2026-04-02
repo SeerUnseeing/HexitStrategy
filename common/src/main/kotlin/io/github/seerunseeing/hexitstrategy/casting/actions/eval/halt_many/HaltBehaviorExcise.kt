@@ -10,7 +10,7 @@ import it.unimi.dsi.fastutil.booleans.BooleanList
 object HaltBehaviorExcise : HaltBehavior {
     override val prefix = listOf(HexAngle.RIGHT);
     override val suffix = listOf(HexAngle.LEFT_BACK,HexAngle.LEFT);
-    override val key = lazy {HexitStrategySpecialHandlers.HALT_IMMEDIATE.key}
+    override val key = lazy {HexitStrategySpecialHandlers.HALT_EXCISE.key}
 
     override fun processRemovedBlock(
         included: ArrayDeque<ContinuationFrame>,
