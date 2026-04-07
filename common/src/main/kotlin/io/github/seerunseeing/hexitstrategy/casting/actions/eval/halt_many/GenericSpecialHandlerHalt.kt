@@ -15,7 +15,8 @@ import at.petrak.hexcasting.api.HexAPI
 import at.petrak.hexcasting.api.utils.asTranslatedComponent
 import at.petrak.hexcasting.api.utils.lightPurple
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
-import io.github.seerunseeing.hexitstrategy.Hexitstrategy
+import io.github.seerunseeing.hexitstrategy.casting.ContinuationBlock
+import io.github.seerunseeing.hexitstrategy.casting.HexitStrategyUtil
 import io.github.seerunseeing.hexitstrategy.casting.mishaps.MishapHaltTooDeep
 import it.unimi.dsi.fastutil.booleans.BooleanArrayList
 import it.unimi.dsi.fastutil.booleans.BooleanList
@@ -29,7 +30,7 @@ interface HaltBehavior {
 
     fun processRemovedBlock(
         included: ArrayDeque<ContinuationFrame>,
-        toRemove:ArrayList<ContinuationFrame>,
+        toRemove: ContinuationBlock,
         atTop:Boolean,
         stack: List<Iota>
     ) : Pair<ArrayDeque<ContinuationFrame>,List<Iota>>
@@ -44,46 +45,38 @@ class GenericSpecialHandlerHalt(private val mask: BooleanList, private val behav
             image: CastingImage,
             continuation: SpellContinuation
         ): OperationResult {
-                var retainedFrames = ArrayDeque<ContinuationFrame>()
+            var retainedFrames = ArrayDeque<ContinuationFrame>()
+            var newCont = continuation
+            var blockNumber = 0
+            var atTop = true
+            var stack = image.stack
 
-                // Grab all the frames we're going to retain
-                var newCont = continuation
-                var blockNumber = 0
-                var atTop = true
-                var stack = image.stack
-                while (blockNumber < mask.size) {
-                    Hexitstrategy.LOGGER.info("$blockNumber | $newCont")
-                    if (newCont is SpellContinuation.Done) throw MishapHaltTooDeep(mask.size,blockNumber)
-                    if (mask.getBoolean(blockNumber)) {
-                        atTop = false
-                        while (newCont is SpellContinuation.NotDone) {
-                            retainedFrames.add(newCont.frame)
-                            val to_break = newCont.frame is FrameFinishEval;
-                            newCont = newCont.next
-                            if (to_break) break
-                        }
-                    }
-                    else {
-                        val blockFrames = ArrayList<ContinuationFrame>()
-                        while (newCont is SpellContinuation.NotDone) {
-                            blockFrames.add(newCont.frame)
-                            val toBreak = newCont.frame is FrameFinishEval;
-                            newCont = newCont.next
-                            if (toBreak) break
-                        }
-                        val result = behavior.processRemovedBlock(retainedFrames,blockFrames,atTop,stack)
-                        retainedFrames = result.first
-                        stack = result.second
-                    }
-                    blockNumber++
+            while (blockNumber < mask.size) {
+                val next = HexitStrategyUtil.readBlock(newCont)
+                val nextBlock = next.first
+                newCont = next.second
+
+                if (nextBlock.empty()) throw MishapHaltTooDeep(mask.size,blockNumber)
+
+                if (mask.getBoolean(blockNumber)) {
+                    atTop = false
+                    retainedFrames.addAll(nextBlock.frames)
+                    nextBlock.terminatorFrame?.let { retainedFrames.add(it) }
                 }
-
-                // Build the continuation stack back up
-                while (retainedFrames.isNotEmpty()) newCont = newCont.pushFrame(retainedFrames.removeLast())
-
-                return OperationResult(image.withUsedOp().copy(stack = stack),listOf(),newCont,HexEvalSounds.SPELL)
+                else {
+                    val result = behavior.processRemovedBlock(retainedFrames,nextBlock,atTop,stack)
+                    retainedFrames = result.first
+                    stack = result.second
+                }
+                blockNumber++
             }
+
+            // Build the continuation stack back up
+            while (retainedFrames.isNotEmpty()) newCont = newCont.pushFrame(retainedFrames.removeLast())
+
+            return OperationResult(image.withUsedOp().copy(stack = stack),listOf(),newCont,HexEvalSounds.SPELL)
         }
+    }
 
     override fun act(): Action {return InnerAction(mask,behavior)}
     override fun getName(): Component {
@@ -104,7 +97,7 @@ class GenericSpecialHandlerHalt(private val mask: BooleanList, private val behav
             val patternPrefix = pattern.angles.subList(0, behavior.prefix.size)
             val patternSuffix = pattern.angles.subList(pattern.angles.size-behavior.suffix.size,pattern.angles.size)
             if(patternPrefix != behavior.prefix || patternSuffix != behavior.suffix) return null
-            
+
             //Validate and construct the mask
             val mask = BooleanArrayList()
             val comparisonDir = behavior.prefix.fold(pattern.startDir) {acc, a -> acc.rotatedBy(a)}

@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.casting.castables.SpecialHandler
 import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.math.HexAngle
+import io.github.seerunseeing.hexitstrategy.casting.ContinuationBlock
 import io.github.seerunseeing.hexitstrategy.registry.HexitStrategySpecialHandlers
 import it.unimi.dsi.fastutil.booleans.BooleanList
 
@@ -14,10 +15,8 @@ object HaltBehaviorExcise : HaltBehavior {
 
     override fun processRemovedBlock(
         included: ArrayDeque<ContinuationFrame>,
-        toRemove: ArrayList<ContinuationFrame>,
+        toRemove: ContinuationBlock,
         atTop: Boolean,
         stack: List<Iota>
-    ): Pair<ArrayDeque<ContinuationFrame>, List<Iota>> {
-        return included to stack
-    }
+    ): Pair<ArrayDeque<ContinuationFrame>, List<Iota>> = included to stack
 }

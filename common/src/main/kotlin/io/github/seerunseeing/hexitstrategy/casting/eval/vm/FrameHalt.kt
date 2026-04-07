@@ -8,6 +8,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.NullIota
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
+import io.github.seerunseeing.hexitstrategy.casting.HexitStrategyUtil
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 
@@ -19,19 +20,13 @@ object FrameHalt : ContinuationFrame {
     override fun breakDownwards(stack: List<Iota>): Pair<Boolean, List<Iota>> {return false to stack}
 
     override fun evaluate(continuation: SpellContinuation, level: ServerLevel, harness: CastingVM): CastResult {
-        var cont = continuation
-        var stack = harness.image.stack
-        while (cont is SpellContinuation.NotDone) {
-            val out = cont.frame.breakDownwards(stack);
-            cont = cont.next
-            stack = out.second
-            if (out.first) break
-        }
-        val image2 = harness.image.copy(stack = stack)
+        val (block,frame) = HexitStrategyUtil.readBlock(continuation)
+
+        val image2 = harness.image.copy(stack = block.breakDownwards(harness.image.stack))
 
         return CastResult(
                 NullIota(),
-                cont,
+                frame,
                 image2,
                 listOf(),
                 ResolvedPatternType.EVALUATED,

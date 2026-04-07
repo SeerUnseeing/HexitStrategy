@@ -1,9 +1,9 @@
 package io.github.seerunseeing.hexitstrategy.casting.actions.eval.halt_many
 
-import at.petrak.hexcasting.api.casting.castables.SpecialHandler
 import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.math.HexAngle
+import io.github.seerunseeing.hexitstrategy.casting.ContinuationBlock
 import io.github.seerunseeing.hexitstrategy.registry.HexitStrategySpecialHandlers
 
 object HaltBehaviorImmediate: HaltBehavior {
@@ -16,16 +16,8 @@ object HaltBehaviorImmediate: HaltBehavior {
 
     override fun processRemovedBlock(
         included: ArrayDeque<ContinuationFrame>,
-        toRemove: ArrayList<ContinuationFrame>,
+        toRemove: ContinuationBlock,
         atTop: Boolean,
         stack: List<Iota>
-    ): Pair<ArrayDeque<ContinuationFrame>, List<Iota>> {
-        var newStack = stack;
-        for (i in toRemove) {
-            val o = i.breakDownwards(newStack)
-            newStack = o.second
-        }
-        return included to newStack
-    }
-
+    ): Pair<ArrayDeque<ContinuationFrame>, List<Iota>> = included to toRemove.breakDownwards(stack)
 }
