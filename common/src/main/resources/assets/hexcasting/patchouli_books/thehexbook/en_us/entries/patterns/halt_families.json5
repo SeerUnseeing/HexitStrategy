@@ -1,0 +1,94 @@
+{
+  name: "hexitstrategy.book.halt_families.families_intro.title",
+  category: "hexcasting:patterns",
+  icon: "minecraft:shears",
+  "sortnum": 16,
+  advancement: "hexcasting:root",
+  pages: [
+    {
+      "type": "patchouli:text",
+      "text": "hexitstrategy.book.halt_families.families_intro.1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexitstrategy.book.halt_families.families_intro.2"
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "op_id": "hexitstrategy:halt/lazy",
+      "anchor": "hexitstrategy:halt/lazy",
+      "text": "hexitstrategy.book.halt_families.halt_lazy.1",
+      "patterns": [
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "aqdee"
+        },
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "awqdeew"
+        },
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "aqdqqdeeww",
+          "r":1
+        },
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "aqdadeew"
+        }
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexitstrategy.book.halt_families.halt_lazy.2"
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "op_id": "hexitstrategy:halt/excise",
+      "anchor": "hexitstrategy:halt/excise",
+      "text": "hexitstrategy.book.halt_families.halt_excise",
+      "patterns": [
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "ewqdeewaq"
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "eqdqqdeewwaq",
+          "q": 1,
+          "r": 2
+        },
+        {
+          "startdir": "NORTH_EAST",
+          "signature": "eqdadeewaq",
+          "q": 2,
+          "r": 4
+        }
+      ]
+    },
+    {
+      "type": "hexcasting:manual_pattern",
+      "op_id": "hexitstrategy:halt/immediate",
+      "anchor": "hexitstrategy:halt/immediate",
+      "text": "hexitstrategy.book.halt_families.halt_immediate",
+      "patterns": [
+        {
+          "startdir": "NORTH_WEST",
+          "signature": "aeaeaqwewqdeewqa"
+        },
+        {
+          "startdir": "NORTH_WEST",
+          "signature": "aeaeaqweqdqqdeewwqa",
+          "q": 1,
+          "r": 2
+        },
+        {
+          "startdir": "NORTH_WEST",
+          "signature": "aeaeaqweqdadeewqa",
+          "q": 2,
+          "r": 4
+        }
+      ]
+    }
+  ],
+}

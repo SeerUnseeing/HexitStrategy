@@ -7,7 +7,7 @@ import at.petrak.hexcasting.api.pigment.FrozenPigment
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.DyeColor
 
-class MishapHaltTooDeep(val expected: Int, val got: Int) : Mishap() {
+class MishapHaltTooDeep(private val expected: Int, private val got: Int) : Mishap() {
     override fun accentColor(ctx: CastingEnvironment, errorCtx: Context) = dyeColor(DyeColor.GRAY)
 
     override fun errorMessage(ctx: CastingEnvironment, errorCtx: Context): Component {

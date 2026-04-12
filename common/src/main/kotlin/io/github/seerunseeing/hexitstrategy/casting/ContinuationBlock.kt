@@ -2,8 +2,10 @@ package io.github.seerunseeing.hexitstrategy.casting
 
 import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame
 import at.petrak.hexcasting.api.casting.eval.vm.FrameEvaluate
+import at.petrak.hexcasting.api.casting.eval.vm.FrameFinishEval
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.casting.iota.Iota
+import io.github.seerunseeing.hexitstrategy.casting.eval.vm.FrameHalt
 
 class ContinuationBlock(private val _frames:ArrayList<ContinuationFrame>, private val terminator:ContinuationFrame?) {
     fun empty() = this._frames.isEmpty() && this.terminator == null
@@ -11,16 +13,31 @@ class ContinuationBlock(private val _frames:ArrayList<ContinuationFrame>, privat
     val terminatorFrame = this.terminator
     fun extend(base:SpellContinuation) : SpellContinuation {
         var cont = base
-        for (i in this._frames) {
-            cont = cont.pushFrame(i)
-        }
+        //We omit a standard FrameFinishEval if we're at the very bottom of the continuation stack, since it'd be irrelevant
+        if (! (cont is SpellContinuation.Done && this.terminatorFrame.let { it is FrameFinishEval })) cont = cont.pushFrame(this.terminatorFrame?:FrameFinishEval);
+        for (i in this._frames) cont = cont.pushFrame(i)
         return cont
     }
     //TODO: Convert this into a tag lookup
-    fun hasTerminationBehavior() : Boolean = this._frames.any { i -> i !is FrameEvaluate}
+    private fun frameHasTerminate(frame: ContinuationFrame) = frame !is FrameEvaluate && frame !is FrameHalt && frame !is FrameFinishEval
+    fun hasTerminationBehavior() : Boolean = this._frames.any { frameHasTerminate(it) } || this.terminatorFrame?.let{frameHasTerminate(it)} == true
     fun breakDownwards(stack: List<Iota>): List<Iota> {
         var newStack = frames.fold(stack) { newStack, frame -> frame.breakDownwards(newStack).second }
         if (terminatorFrame != null) newStack = terminatorFrame.breakDownwards(newStack).second
         return newStack
+    }
+
+    override fun toString(): String {
+        val out = StringBuilder("Block(")
+        if (this.frames.size >0) {
+            out.append(this.frames[0].javaClass.simpleName)
+            for (i in 1..<this.frames.size) {
+                out.append('|')
+                out.append(this.frames[i].javaClass.simpleName)
+            }
+        }
+        this.terminatorFrame?.let { out.append("->");out.append(it.javaClass.simpleName.removePrefix("Frame")) }
+        out.append(')')
+        return out.toString()
     }
 }
