@@ -14,8 +14,15 @@
         "halt_lazy.2": "Much like $(l:patterns/stackmanip#hexcasting:mask)$(action)Bookkeeper's Gambit/$, the behavior of these patterns is encoded in the series of bumps or lines along the top of the pattern. The leftmost bump or line corresponds to the most recent Hermes or Thoth, and each one after that affects one level further out. A flat line indicates that that level should be left alone, while a bump marks that it should be terminated.\$(br2)",
         "halt_excise": "This functions like $(l:patterns/halt_families#hexitstrategy:halt/lazy)$(action)Lachesis' Gambit/$, except that the selected levels will be entirely removed, not just halted. An excised $(l:patterns/meta#hexcasting:for_each)$(action)Thoth/$, for example, will not restore the original stack or push its accumulated value.",
         "halt_immediate": "This functions like $(l:patterns/halt_families#hexitstrategy:halt/lazy)$(action)Lachesis' Gambit/$, except that it won't wait until a halted level is reached. This can result in fairly complicated behavior if multiple levels of $(l:patterns/meta#hexcasting:for_each)$(action)Thoth/$ are terminated at once."
+      },
+      meta_stack : {
+        title: "Metastack Manipulation",
+        "metastack_intro.1": "I have discovered something interesting - Nature maintains a second stack alongside my own. ",
+        "metastack_intro.2": "",
+        "metastack_intro.3": "."
       }
     },
+    "special.metastack": "Nature's Weave",
   },
 
   hexcasting: {
@@ -24,11 +31,23 @@
         reverse_halt: "Geras' Gambit",
         "halt/immediate" : "Clotho's Gambit",
         "halt/lazy": "Lachesis' Gambit",
-        "halt/excise": "Atropos' Gambit"
+        "halt/excise": "Atropos' Gambit",
+
+        "gaia/": {
+          tuck: "Gaia's Gambit: Subduction",
+          untuck: "Gaia's Gambit: Eruption",
+
+          swap: "Gaia's Gambit: Till",
+          rotate: "Gaia's Gambit: Entomb",
+          rotate_reverse: "Gaia's Gambit: Unearth"
+        }
       },
       book: {
         "hexitstrategy:": {},
       },
+    },
+    tooltip:{
+      invalid_frame_iota: "!(%s)"
     },
     special: {
       "hexitstrategy:": {
@@ -40,6 +59,9 @@
     mishap: {
       "halt_too_deep": "Expected %s or more execution layers, but there were only %s",
       "halt_no_frames": "Expected %s or more execution layers, but there were none"
+      "halt_no_frames": "Expected %s or more execution layers, but there were none",
+      "cant_unpack": "Could not extract a value from a %s layer.",
+      "invalid_frame": "Encountered a malformed layer containing %s"
     }
   },
 

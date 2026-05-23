@@ -8,6 +8,7 @@ import io.github.seerunseeing.hexitstrategy.networking.HexitstrategyNetworking
 import io.github.seerunseeing.hexitstrategy.registry.HexitStrategySpecialHandlers
 import io.github.seerunseeing.hexitstrategy.registry.HexitstrategyActions
 import io.github.seerunseeing.hexitstrategy.registry.HexitstrategyContinuationTypes
+import io.github.seerunseeing.hexitstrategy.registry.HexitstrategyIotaTypes
 
 object Hexitstrategy {
     const val MODID = "hexitstrategy"
@@ -22,6 +23,7 @@ object Hexitstrategy {
         HexitstrategyServerConfig.init()
         initRegistries(
             HexitstrategyActions,
+            HexitstrategyIotaTypes,
             HexitStrategySpecialHandlers,
             HexitstrategyContinuationTypes
         )
