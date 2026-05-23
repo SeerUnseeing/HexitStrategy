@@ -1,0 +1,8 @@
+{
+  "values": [
+    "hexcasting:evaluate",
+    "hexcasting:end",
+    "hexitstrategy:halt",
+    "hexitstrategy:value"
+  ]
+}

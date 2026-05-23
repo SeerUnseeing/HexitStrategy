@@ -5,7 +5,11 @@ import at.petrak.hexcasting.api.casting.eval.vm.FrameEvaluate
 import at.petrak.hexcasting.api.casting.eval.vm.FrameFinishEval
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.utils.isOfTag
+import at.petrak.hexcasting.xplat.IXplatAbstractions
 import io.github.seerunseeing.hexitstrategy.casting.eval.vm.FrameHalt
+import io.github.seerunseeing.hexitstrategy.casting.eval.vm.FrameValue
+import io.github.seerunseeing.hexitstrategy.registry.HexitStrategyTags
 
 class ContinuationBlock(private val _frames:ArrayList<ContinuationFrame>, private val terminator:ContinuationFrame?) {
     fun empty() = this._frames.isEmpty() && this.terminator == null
@@ -18,8 +22,11 @@ class ContinuationBlock(private val _frames:ArrayList<ContinuationFrame>, privat
         for (i in this._frames) cont = cont.pushFrame(i)
         return cont
     }
-    //TODO: Convert this into a tag lookup
-    private fun frameHasTerminate(frame: ContinuationFrame) = frame !is FrameEvaluate && frame !is FrameHalt && frame !is FrameFinishEval
+
+    private fun frameHasTerminate(frame: ContinuationFrame) = !isOfTag(
+                                                                IXplatAbstractions.INSTANCE.continuationTypeRegistry,
+                                                                IXplatAbstractions.INSTANCE.continuationTypeRegistry.getKey(frame.type)!!,
+                                                                HexitStrategyTags.Frames.NO_CLEANUP)
     fun hasTerminationBehavior() : Boolean = this._frames.any { frameHasTerminate(it) } || this.terminatorFrame?.let{frameHasTerminate(it)} == true
     fun breakDownwards(stack: List<Iota>): List<Iota> {
         var newStack = frames.fold(stack) { newStack, frame -> frame.breakDownwards(newStack).second }

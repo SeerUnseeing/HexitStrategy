@@ -6,7 +6,10 @@ import at.petrak.hexcasting.api.casting.eval.vm.FrameForEach
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.utils.isOfTag
 import at.petrak.hexcasting.common.lib.HexRegistries
+import at.petrak.hexcasting.xplat.IXplatAbstractions
 import io.github.seerunseeing.hexitstrategy.Hexitstrategy
+import io.github.seerunseeing.hexitstrategy.casting.eval.vm.FrameValue
+import io.github.seerunseeing.hexitstrategy.registry.HexitStrategyTags
 import java.util.function.Supplier
 
 object HexitStrategyUtil {
@@ -17,8 +20,9 @@ object HexitStrategyUtil {
         while (newCont is SpellContinuation.NotDone) {
             val frame = newCont.frame
             newCont = newCont.next
-            //TODO: Convert this into a tag lookup
-            if (frame is FrameFinishEval || frame is FrameForEach) {terminated = frame;break}
+            if (!isOfTag(IXplatAbstractions.INSTANCE.continuationTypeRegistry,
+                    IXplatAbstractions.INSTANCE.continuationTypeRegistry.getKey(frame.type)!!,
+                HexitStrategyTags.Frames.NON_HALT_FRAME)) {terminated = frame;break}
             blockFrames.add(frame)
         }
         val out = ContinuationBlock(blockFrames,terminated)
