@@ -1,7 +1,7 @@
 package io.github.seerunseeing.hexitstrategy.forge.datagen
 
 import at.petrak.hexcasting.forge.datagen.TagsProviderEFHSetter
-import io.github.seerunseeing.hexitstrategy.datagen.HexitstrategyActionTags
+import io.github.seerunseeing.hexitstrategy.datagen.HexitStrategyContinuationTags
 import net.minecraft.data.DataProvider
 import net.minecraft.data.PackOutput
 import net.minecraftforge.data.event.GatherDataEvent
@@ -16,7 +16,7 @@ object ForgeHexitstrategyDatagen {
 
             // Forge-only datagen
             if (System.getProperty("hexitstrategy.forge-datagen") == "true") {
-                addVanillaProvider(includeServer()) { HexitstrategyActionTags(it, lookupProvider) }
+                addProvider(includeServer()) { HexitStrategyContinuationTags(it, lookupProvider) }
             }
         }
     }
